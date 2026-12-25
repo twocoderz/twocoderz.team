@@ -79,6 +79,9 @@ export default function ProjectInfoCard({ about, meta }: ProjectInfoCardProps) {
           </div>
         )}
 
+        <InfoItem label="Nature du projet" value={meta.kind} />
+        <InfoItem label="Année" value={meta.year} />
+        <InfoItem label="Plateforme" value={meta.platform} />
         <InfoItem label="Services" value={meta.services?.join(", ")} />
         <InfoItem label="Stack technique" value={meta.techStack} />
         <InfoItem label="Secteur" value={meta.industry} />

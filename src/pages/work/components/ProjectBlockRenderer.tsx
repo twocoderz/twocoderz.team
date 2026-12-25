@@ -40,13 +40,25 @@ function InlineText({ text }: { text: string }) {
 }
 
 const COLS: Record<number, string> = {
-  1: "grid-cols-1",
   2: "grid-cols-2",
   3: "grid-cols-3",
   4: "grid-cols-4",
 };
 
 function MediaGrid({ items }: { items: { src: string; alt: string }[] }) {
+  // Une capture seule garde ses proportions, pour rester lisible sur mobile.
+  if (items.length === 1) {
+    return (
+      <img
+        src={items[0].src}
+        alt={items[0].alt}
+        loading="lazy"
+        decoding="async"
+        className="my-4 h-auto w-full rounded-lg border border-black-10"
+      />
+    );
+  }
+
   const colsClass = COLS[items.length] ?? "grid-cols-3";
   return (
     <div

@@ -42,7 +42,7 @@ function WorkCard({ project }: { project: Project }) {
     >
       <div
         className={`relative w-full rounded-lg overflow-hidden mb-6 transition-all duration-300 ${
-          project.tall ? "h-130" : "h-80"
+          project.tall ? "h-130" : "aspect-2/1"
         }`}
       >
         {project.slides.map((src, index) => (

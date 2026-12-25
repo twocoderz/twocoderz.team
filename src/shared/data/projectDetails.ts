@@ -31,6 +31,9 @@ export interface ProjectDetailMeta {
   services?: string[];
   techStack?: string;
   industry?: string;
+  kind?: string;
+  platform?: string;
+  year?: string;
   website?: string;
 }
 
@@ -47,776 +50,457 @@ const ul = (items: string[]): ProjectBlock => ({ type: "list", items });
 const media = (
   items: { src: string; alt: string }[],
 ): ProjectBlock => ({ type: "media", items });
-const quote = (text: string, author?: string): ProjectBlock => ({
-  type: "quote",
-  text,
-  ...(author ? { author } : {}),
+const image = (project: string, file: string, alt: string) => ({
+  src: `/images/projects/${project}/${file}.webp`,
+  alt,
 });
 
-const IMG = {
-  hero: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600",
-  dashboard: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1200",
-  mobile: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200",
-  branding:
-    "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200",
-  design: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200",
-  analytics:
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200",
-  code: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200",
-  workshop:
-    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200",
-};
+const PERSONAL_PROJECT = "Projet personnel de Rahim Ali, co-fondateur";
 
-const upstream: ProjectDetail = {
-  id: "upstream",
-  heroImage: IMG.dashboard,
+const focusly: ProjectDetail = {
+  id: "focusly",
+  heroImage: "/images/projects/focusly/couverture-1.webp",
   about:
-    "Upstream, une plateforme de gestion carbone, nous a confié la refonte de son produit pour le rendre plus clair et plus accessible. Nous avons repensé le parcours et l'interface afin de clarifier le discours, renforcer l'image de marque et augmenter les conversions.",
+    "Focusly est une application web de productivité. Elle réunit la liste de tâches, le minuteur de concentration, le calendrier et les statistiques, pour organiser sa journée sans passer d'un outil à l'autre.",
   meta: {
-    exitLabel: "Levée de fonds",
-    exitValue: "$12M",
-    exitNote: "Série A",
-    metricLabel: "Utilisateurs actifs",
-    metricValue: "50K+",
-    metricNote: "Sur 12 mois",
-    services: ["Design / maquette", "Création de sites web"],
-    techStack: "React, Tailwind CSS, Node.js, PostgreSQL",
-    industry: "SaaS / Climat",
-    website: "upstream.com",
+    kind: PERSONAL_PROJECT,
+    year: "2025 - 2026",
+    platform: "Web",
+    services: ["UI/UX & Maquettes", "Développement Web"],
+    techStack: "Next.js, React, TypeScript, Tailwind CSS, Supabase",
+    website: "focusly-work.vercel.app",
   },
   sections: [
     {
       id: "context",
       title: "Le contexte",
-      lead: "Tout part d'un problème.",
+      lead: "Des outils éparpillés font perdre le fil.",
       blocks: [
         p(
-          "Upstream évoluait dans un marché de la gestion carbone encore jeune, dominé par des outils complexes pensés pour de grandes entreprises. Le produit fonctionnait, mais le parcours était difficile à appréhender pour une cible moins experte. Nous avons été sollicités pour clarifier l'ensemble de l'expérience, du positionnement jusqu'à l'interface.",
+          "Les tâches sont dans une application, le minuteur dans une autre, et personne ne sait vraiment ce qui a été accompli dans la semaine. Focusly part de ce constat : une journée de travail tient en trois questions. Que dois-je faire ? Sur quoi je me concentre maintenant ? Où en suis-je ?",
         ),
       ],
     },
     {
       id: "challenge",
       title: "Le défi",
-      lead: "Rendre le complexe évident.",
+      lead: "Beaucoup de fonctions, sans que l'écran le montre.",
       blocks: [
         p(
-          "Le principal enjeu était de simplifier un domaine technique sans en trahir la rigueur. Il fallait rendre l'outil compréhensible dès le premier écran, accélérer l'accès aux informations clés et donner confiance à des utilisateurs non spécialistes.",
+          "L'application couvre un besoin large. Il fallait que chaque fonction soit facile à trouver, sans encombrer la personne qui veut simplement cocher une tâche.",
         ),
         ul([
-          "Offrir un parcours d'onboarding court et rassurant.",
-          "Rendre les données carbone lisibles sans expertise préalable.",
-          "Livrer un MVP complet et testable en un seul trimestre.",
+          "Ajouter une tâche en quelques secondes, avec ou sans détails.",
+          "Lancer une session de concentration depuis la tâche en cours.",
+          "Rendre les progrès visibles sans demander de saisie en plus.",
         ]),
       ],
     },
     {
       id: "approach",
       title: "L'approche",
-      lead: "Alors, comment résoudre ça ?",
+      lead: "Une seule boucle : planifier, se concentrer, regarder.",
       blocks: [
         p(
-          "Nous sommes partis du parcours utilisateur plutôt que des fonctionnalités. Une phase de cadrage a permis d'identifier les moments de friction, puis de construire une structure simple : comprendre, mesurer, agir. Chaque écran répond à une intention unique.",
+          "Tout s'organise autour de cette boucle. Les tâches et le minuteur partagent le même écran d'accueil. Les statistiques se remplissent toutes seules, à partir des sessions terminées et des tâches cochées.",
         ),
       ],
     },
     {
       id: "ux",
-      title: "UX",
-      lead: "Avant de penser pixels, pensons parcours.",
+      title: "Le parcours",
+      lead: "La même information, vue de trois façons.",
       blocks: [
         media([
-          { src: IMG.workshop, alt: "Atelier de cadrage UX" },
-          { src: IMG.dashboard, alt: "Maquettes du tableau de bord" },
+          image("focusly", "tableau", "Les tâches de Focusly en tableau : à faire, en cours, terminé"),
         ]),
         p(
-          "Le parcours a été raccourci autour de trois étapes clés, avec des points de repère systématiques. Les retours utilisateurs ont été intégrés à chaque itération pour valider les hypothèses avant de passer au design final.",
+          "Une tâche apparaît dans la liste du jour, dans un tableau à trois colonnes ou dans le calendrier du mois. Chacun garde la vue qui lui convient, et les tâches qui reviennent chaque jour ou chaque semaine se recréent seules.",
         ),
+        media([
+          image("focusly", "calendrier", "Le calendrier mensuel de Focusly avec les tâches et leur priorité"),
+        ]),
       ],
     },
     {
       id: "ui",
-      title: "Design d'interface",
-      lead: "Une fois la route claire, place à l'interface.",
+      title: "L'interface",
+      lead: "Un fond clair, une seule couleur forte.",
       blocks: [
-        media([
-          { src: IMG.design, alt: "Écran de synthèse" },
-          { src: IMG.dashboard, alt: "Écran principal" },
-          { src: IMG.analytics, alt: "Écran de données" },
-        ]),
         p(
-          "L'interface repose sur une hiérarchie claire, des espacements généreux et une palette sobre. Les états sont toujours explicites et les données complexes sont présentées de façon progressive.",
+          "Le rouge est réservé aux actions principales : créer une tâche, démarrer une session. Le reste de l'écran reste neutre, pour que le regard aille d'abord à ce qu'il y a à faire.",
         ),
+        media([
+          image("focusly", "stats", "Les objectifs débloqués et à débloquer dans Focusly"),
+        ]),
       ],
     },
     {
       id: "decisions",
       title: "Décisions importantes",
-      lead: "Quelques décisions qui ont changé l'expérience.",
+      lead: "Trois choix qui ont façonné le produit.",
       blocks: [
         ul([
-          "**Comprendre avant de configurer.** Aucune donnée n'est demandée avant d'avoir montré la valeur.",
-          "**Une action par écran.** Chaque vue porte une intention unique pour réduire la charge cognitive.",
-          "**La confiance par la transparence.** Les chiffres sont toujours contextualisés et sourcés.",
-          "**Un socle design réutilisable.** Un système de composants pour accélérer la suite du produit.",
+          "**Encourager sans culpabiliser.** Les séries et les objectifs à débloquer récompensent la régularité.",
+          "**Des données que l'on peut emporter.** L'export existe en PDF, en CSV et au format calendrier.",
+          "**Le social en option.** On peut ajouter des amis et comparer ses progrès, ou ne jamais ouvrir ces pages.",
         ]),
       ],
     },
     {
       id: "development",
       title: "Développement",
-      lead: "Le design était prêt, il fallait le faire vivre.",
+      lead: "Une base solide avant les fonctions.",
       blocks: [
-        media([
-          { src: IMG.code, alt: "Intégration front-end" },
-          { src: IMG.dashboard, alt: "Produit en production" },
-        ]),
         p(
-          "Le produit a été développé en React avec Tailwind CSS, sur une API Node.js. Une attention particulière a été portée à la performance et à l'accessibilité, avec un système de composants partagés entre les différentes vues.",
+          "Focusly est développée avec Next.js et TypeScript. Les comptes et les données sont gérés par Supabase, avec des règles d'accès appliquées dans la base elle-même. Des tests automatisés vérifient les calculs et les parcours principaux.",
+        ),
+        p(
+          "Le code est public : [github.com/Rahim10020/focusly](https://github.com/Rahim10020/focusly).",
         ),
       ],
     },
     {
       id: "result",
       title: "Le résultat",
-      lead: "Et au final, voilà le résultat.",
+      lead: "Une application en ligne, ouverte à tous.",
       blocks: [
-        quote(
-          "Un travail remarquable qui a transformé notre produit.",
-          "John Doe, CEO chez Upstream",
-        ),
         p(
-          "Une plateforme plus claire, plus rapide et plus crédible, qui a directement soutenu la croissance et la levée de fonds de l'entreprise.",
+          "Focusly est en ligne et gratuite. Vous pouvez créer un compte et l'essayer sur [focusly-work.vercel.app](https://focusly-work.vercel.app).",
         ),
       ],
     },
   ],
 };
 
-const rizzle: ProjectDetail = {
-  id: "rizzle",
-  heroImage: IMG.mobile,
+const pixelpulse: ProjectDetail = {
+  id: "pixelpulse",
+  heroImage: "/images/projects/pixelpulse/couverture-1.webp",
   about:
-    "Rizzle, plateforme de création vidéo, nous a confié une refonte complète de son expérience afin de renforcer l'engagement et de clarifier son positionnement auprès des créateurs.",
+    "PixelPulse est une plateforme de blog consacrée à la technologie. Les lecteurs y trouvent et commentent des articles, les auteurs les écrivent en ligne, et un espace d'administration permet de gérer l'ensemble.",
   meta: {
-    metricLabel: "Utilisateurs mensuels",
-    metricValue: "34M+",
-    metricNote: "Au pic d'activité",
-    exitLabel: "Engagement",
-    exitValue: "+60%",
-    exitNote: "Après refonte",
-    services: ["Branding", "Redesign de site web", "Applications mobiles"],
-    techStack: "React Native, React, Tailwind CSS, Node.js",
-    industry: "Média / Social",
-    website: "rizzle.tv",
+    kind: PERSONAL_PROJECT,
+    year: "2025 - 2026",
+    platform: "Web",
+    services: ["UI/UX & Maquettes", "Développement Web"],
+    techStack: "Next.js, React, Prisma, PostgreSQL, Tailwind CSS",
+    website: "pixelpulse-blog.vercel.app",
   },
   sections: [
     {
       id: "context",
       title: "Le contexte",
-      lead: "Tout part d'une ambition.",
+      lead: "Un blog doit pouvoir vivre sans développeur.",
       blocks: [
         p(
-          "Rizzle est né de l'envie de créer une plateforme de création vidéo pour la génération Instagram. Le produit avait grandi vite et l'expérience ne suivait plus la promesse : il fallait remettre de la cohérence entre la marque, le parcours et l'interface.",
+          "Beaucoup de sites d'actualité s'arrêtent parce que publier est trop compliqué. PixelPulse a été pensé pour que la personne qui écrit soit autonome : elle rédige, ajoute ses images et publie depuis le site, sans toucher au code.",
         ),
       ],
     },
     {
       id: "challenge",
       title: "Le défi",
-      lead: "Réconcilier croissance et clarté.",
+      lead: "Servir ceux qui lisent et ceux qui écrivent.",
       blocks: [
         p(
-          "Avec des millions d'utilisateurs, chaque décision de design a un impact fort. Le défi était de simplifier un produit riche sans casser les habitudes, tout en redonnant du sens au parcours de création.",
+          "Le lecteur veut trouver vite un bon article. L'auteur veut une page blanche confortable. L'administrateur veut garder la main. Le même site devait répondre aux trois.",
         ),
         ul([
-          "Clarifier le parcours de création vidéo de bout en bout.",
-          "Unifier l'expérience mobile et web autour d'un même langage.",
-          "Augmenter l'engagement sans ajouter de complexité.",
+          "Retrouver un article par catégorie ou par recherche.",
+          "Mettre en forme un texte sans connaissances techniques.",
+          "Gérer les articles et les catégories depuis un espace réservé.",
         ]),
       ],
     },
     {
       id: "approach",
       title: "L'approche",
-      lead: "Alors, comment résoudre ça ?",
+      lead: "La lecture d'abord.",
       blocks: [
         p(
-          "Nous avons commencé par observer les usages réels pour identifier les moments de perte. De là, nous avons reconstruit un parcours en boucle simple : créer, publier, découvrir. L'accent a été mis sur la rapidité d'accès à la création.",
+          "La page d'accueil et la page d'article ont été dessinées en premier, car c'est ce que voit la majorité des visiteurs. Les outils d'écriture et d'administration reprennent ensuite les mêmes repères.",
         ),
       ],
     },
     {
       id: "ux",
-      title: "UX",
-      lead: "Avant de penser pixels, pensons parcours.",
+      title: "Le parcours",
+      lead: "De la liste à l'article en un geste.",
       blocks: [
         media([
-          { src: IMG.mobile, alt: "Parcours de création mobile" },
-          { src: IMG.workshop, alt: "Tests utilisateurs" },
+          image("pixelpulse", "liste", "La liste des articles de PixelPulse, filtrée par catégorie"),
         ]),
         p(
-          "Le parcours a été pensé mobile d'abord, avec une action principale toujours à portée de pouce. Chaque étape secondaire est accessible mais jamais imposée.",
+          "Chaque article affiche sa catégorie, son temps de lecture et sa date avant même d'être ouvert. Sous le texte, les lecteurs connectés peuvent aimer et commenter.",
         ),
       ],
     },
     {
       id: "ui",
-      title: "Design d'interface",
-      lead: "Une fois la route claire, place à l'interface.",
+      title: "L'interface",
+      lead: "Le texte au centre, le reste autour.",
       blocks: [
         media([
-          { src: IMG.mobile, alt: "Écran de création" },
-          { src: IMG.branding, alt: "Identité visuelle" },
-          { src: IMG.design, alt: "Écran de découverte" },
+          image("pixelpulse", "article", "Un article ouvert sur PixelPulse, avec son titre et son image"),
         ]),
         p(
-          "Une interface dynamique mais lisible, portée par une identité forte. La vidéo est toujours au centre, et l'interface s'efface derrière le contenu.",
+          "La colonne de lecture est étroite, les titres sont nets et la couleur sert surtout à distinguer les catégories. Le site s'adapte au téléphone, où le menu se replie.",
         ),
       ],
     },
     {
       id: "decisions",
       title: "Décisions importantes",
-      lead: "Quelques décisions qui ont changé l'expérience.",
+      lead: "Trois choix qui ont façonné le site.",
       blocks: [
         ul([
-          "**Mobile d'abord.** Le parcours principal est pensé pour le pouce, pas pour le curseur.",
-          "**Créer en moins de 30 secondes.** Aucun réglage requis avant de commencer.",
-          "**Une identité assumée.** La marque guide l'interface plutôt que l'inverse.",
-          "**Découvrir sans effort.** Le contenu s'adapte au contexte plutôt que de tout afficher.",
+          "**Un vrai éditeur, pas un formulaire.** Images, liens et tableaux s'ajoutent directement dans le texte.",
+          "**Des brouillons.** Un article peut attendre avant d'être publié.",
+          "**Une administration à part.** Elle est réservée aux comptes autorisés et n'encombre pas la lecture.",
         ]),
       ],
     },
     {
       id: "development",
       title: "Développement",
-      lead: "Le design était prêt, il fallait le faire vivre.",
+      lead: "Un site complet, de la base de données à la page.",
       blocks: [
-        media([
-          { src: IMG.code, alt: "Développement de l'application" },
-          { src: IMG.mobile, alt: "Application en production" },
-        ]),
         p(
-          "L'application a été développée en React Native pour le mobile et en React pour le web, avec un design system partagé afin de garantir la cohérence entre les plateformes.",
+          "PixelPulse est développé avec Next.js, une base PostgreSQL et une gestion de comptes avec réinitialisation du mot de passe. Les fichiers envoyés sont contrôlés et les demandes trop fréquentes sont limitées.",
+        ),
+        p(
+          "Le code est public : [github.com/Rahim10020/tech-pulse](https://github.com/Rahim10020/tech-pulse).",
         ),
       ],
     },
     {
       id: "result",
       title: "Le résultat",
-      lead: "Et au final, voilà le résultat.",
+      lead: "Un blog en ligne, prêt à être alimenté.",
       blocks: [
-        quote(
-          "La refonte a transformé l'expérience et relancé notre engagement.",
-          "Jane Doe, Head of Product chez Rizzle",
-        ),
         p(
-          "Une expérience unifiée, plus fluide, qui a directement soutenu l'engagement et la croissance de la communauté.",
+          "Le site est visible sur [pixelpulse-blog.vercel.app](https://pixelpulse-blog.vercel.app). La même base peut servir à un espace d'actualités pour une école, une association ou une entreprise.",
         ),
       ],
     },
   ],
 };
 
-const firefox: ProjectDetail = {
-  id: "firefox",
-  heroImage: IMG.branding,
+const murmur: ProjectDetail = {
+  id: "murmur",
+  heroImage: "/images/projects/murmur/couverture.webp",
   about:
-    "Firefox nous a sollicités pour un système d'identité cohérent destiné à renforcer la reconnaissance de la marque sur l'ensemble de ses points de contact.",
+    "Murmur est une application Android pour enregistrer une idée à la voix en quelques secondes, puis la retrouver au bon moment. Elle fonctionne sans compte et sans connexion : les enregistrements restent sur le téléphone.",
   meta: {
-    exitLabel: "Reconnaissance",
-    exitValue: "+35%",
-    exitNote: "Étude post-lancement",
-    metricLabel: "Engagement",
-    metricValue: "+28%",
-    metricNote: "Sur la marque",
-    services: ["Identité de marque", "Design / maquette"],
-    techStack: "Figma, Design tokens",
-    industry: "Technologie",
-    website: "firefox.com",
+    kind: PERSONAL_PROJECT,
+    year: "2026",
+    platform: "Android",
+    services: ["UI/UX & Maquettes", "Applications Mobiles"],
+    techStack: "Flutter, Dart, SQLite",
+    website: "murmur-landing-three.vercel.app",
   },
   sections: [
     {
       id: "context",
       title: "Le contexte",
-      lead: "Tout part d'un constat.",
+      lead: "Une idée arrive rarement devant un clavier.",
       blocks: [
         p(
-          "Malgré une notoriété forte, l'expression de la marque manquait d'unité selon les supports. Le projet visait à construire un système d'identité capable de tenir sur tous les formats sans perdre son caractère.",
+          "Elle arrive en marchant, en cuisinant, au milieu d'une conversation. Le temps d'ouvrir une application de notes et de choisir un dossier, elle est partie. Murmur réduit ce moment à un seul bouton.",
         ),
       ],
     },
     {
       id: "challenge",
       title: "Le défi",
-      lead: "Unifier sans appauvrir.",
+      lead: "Ne jamais perdre un enregistrement.",
       blocks: [
         p(
-          "Le défi était de définir des règles claires tout en laissant assez de liberté pour que la marque reste vivante. Il fallait un système robuste, pas un carcan.",
+          "La plupart des outils demandent un titre ou une catégorie avant d'enregistrer. Murmur fait l'inverse : l'idée est d'abord mise en sécurité, le rangement vient après, si on le souhaite.",
         ),
         ul([
-          "Définir des fondations solides : couleur, typographie, rythme.",
-          "Garantir la cohérence sur le print et le digital.",
-          "Rendre le système simple à faire vivre par les équipes internes.",
+          "Enregistrer en un geste, avec un état toujours visible.",
+          "Fonctionner sans réseau, partout.",
+          "Faire revenir les idées oubliées sans envahir le téléphone de notifications.",
         ]),
       ],
     },
     {
       id: "approach",
       title: "L'approche",
-      lead: "Alors, comment résoudre ça ?",
+      lead: "Murmurer, garder, redécouvrir.",
       blocks: [
         p(
-          "Nous avons construit le système à partir de principes plutôt que de visuels figés. Chaque décision graphique découle d'une intention, ce qui rend l'ensemble facile à décliner.",
+          "Chaque idée peut ensuite être écoutée, renommée, suivie par un statut ou associée à un rappel. Une courte session de redécouverte propose jusqu'à trois idées anciennes à réécouter.",
         ),
       ],
     },
     {
       id: "ux",
-      title: "UX",
-      lead: "Avant de penser pixels, pensons expérience.",
+      title: "Le parcours",
+      lead: "Trois écrans pour comprendre, un bouton pour commencer.",
       blocks: [
         media([
-          { src: IMG.workshop, alt: "Atelier de marque" },
-          { src: IMG.branding, alt: "Déclinaisons" },
+          image("murmur", "onboarding-1", "Premier écran de présentation de Murmur"),
+          image("murmur", "onboarding-2", "Deuxième écran de présentation : tout reste sur le téléphone"),
+          image("murmur", "onboarding-3", "Troisième écran de présentation : les rappels"),
         ]),
         p(
-          "Nous avons cartographié tous les points de contact pour vérifier que l'identité fonctionne aussi bien en grand qu'en très petit, en ligne comme hors ligne.",
+          "La présentation dit l'essentiel : à quoi sert l'application, où vont les enregistrements et comment fonctionnent les rappels. Elle peut être passée à tout moment.",
         ),
       ],
     },
     {
       id: "ui",
-      title: "Design d'interface",
-      lead: "Le système prend forme.",
+      title: "L'interface",
+      lead: "Une couleur, une action.",
       blocks: [
         media([
-          { src: IMG.branding, alt: "Logo et variations" },
-          { src: IMG.design, alt: "Palette et typographie" },
-          { src: IMG.dashboard, alt: "Application sur écran" },
+          image("murmur", "recording", "Enregistrement d'une idée en cours dans Murmur"),
+          image("murmur", "home", "La liste des idées enregistrées dans Murmur"),
+          image("murmur", "settings-light", "Les réglages de Murmur en thème clair"),
         ]),
         p(
-          "Un système visuel sobre et affirmé, avec des règles d'usage documentées pour chaque contexte d'application.",
+          "Le jaune signale l'action principale et presque rien d'autre. L'application existe en français et en anglais, en thème clair et en thème sombre.",
         ),
       ],
     },
     {
       id: "decisions",
       title: "Décisions importantes",
-      lead: "Quelques décisions qui ont changé la marque.",
+      lead: "Trois choix qui protègent l'utilisateur.",
       blocks: [
         ul([
-          "**Principes avant visuels.** Les règles priment sur les fichiers isolés.",
-          "**Un langage unique.** Une seule identité pour tous les supports.",
-          "**Documentation intégrée.** Chaque élément est livré avec ses contextes d'usage.",
-          "**Accessibilité par défaut.** Contrastes et tailles respectent les standards.",
+          "**Rien n'est envoyé.** Pas de compte, pas de serveur, pas de mesure d'audience.",
+          "**Des rappels discrets.** La notification ne dévoile pas le contenu de l'idée.",
+          "**Une sauvegarde que l'on maîtrise.** Tout s'exporte dans un fichier, qui peut être restauré ensuite.",
         ]),
       ],
     },
     {
       id: "development",
       title: "Développement",
-      lead: "Le design était prêt, il fallait l'outiller.",
+      lead: "La fiabilité avant les fonctions.",
       blocks: [
-        media([
-          { src: IMG.code, alt: "Design tokens" },
-          { src: IMG.design, alt: "Bibliothèque de composants" },
-        ]),
         p(
-          "L'identité a été livrée sous forme de design tokens et d'une bibliothèque de composants, directement exploitables par les équipes produit.",
+          "L'application est développée avec Flutter. Le son est écrit sur le téléphone avant toute autre information, et une sauvegarde est entièrement contrôlée avant d'être restaurée. Des tests automatisés couvrent ces étapes.",
+        ),
+        p(
+          "Le code est public : [github.com/Rahim10020/murmur.app](https://github.com/Rahim10020/murmur.app).",
         ),
       ],
     },
     {
       id: "result",
       title: "Le résultat",
-      lead: "Et au final, voilà le résultat.",
+      lead: "Une application terminée, avec sa page de téléchargement.",
       blocks: [
-        quote(
-          "Le système a redonné de la cohérence à toute notre expression de marque.",
-          "Alex Roe, Brand Lead chez Firefox",
-        ),
+        media([
+          image("murmur", "page-de-telechargement", "La page de téléchargement de Murmur"),
+        ]),
         p(
-          "Une marque plus reconnaissable et plus cohérente, portée par un système que les équipes peuvent réellement faire vivre.",
+          "Murmur est gratuite et se télécharge depuis [sa page de présentation](https://murmur-landing-three.vercel.app), que nous avons aussi conçue et développée.",
         ),
       ],
     },
   ],
 };
 
-const opera: ProjectDetail = {
-  id: "opera",
-  heroImage: IMG.design,
+const habitTracker: ProjectDetail = {
+  id: "habit-tracker",
+  heroImage: "/images/projects/habittracker/couverture.webp",
   about:
-    "Opera nous a confié la création d'un système visuel cohérent pour améliorer son image et l'engagement sur l'ensemble de ses produits.",
+    "R_HabitTracker est une application mobile de suivi d'habitudes. On choisit ce que l'on veut faire régulièrement, on le coche chaque jour, et l'application montre les progrès au fil des semaines.",
   meta: {
-    exitLabel: "Reconnaissance",
-    exitValue: "+35%",
-    exitNote: "Étude post-lancement",
-    metricLabel: "Engagement",
-    metricValue: "+28%",
-    metricNote: "Sur la marque",
-    services: ["Identité de marque", "Design / maquette"],
-    techStack: "Figma, Design tokens",
-    industry: "Technologie",
-    website: "opera.com",
+    kind: PERSONAL_PROJECT,
+    year: "2025 - 2026",
+    platform: "Mobile",
+    services: ["UI/UX & Maquettes", "Applications Mobiles"],
+    techStack: "Flutter, Dart, SQLite",
   },
   sections: [
     {
       id: "context",
       title: "Le contexte",
-      lead: "Tout part d'un besoin de cohérence.",
+      lead: "Commencer est facile, continuer l'est moins.",
       blocks: [
         p(
-          "Opera souhaitait aligner l'ensemble de ses produits derrière un langage visuel commun. L'objectif était de renforcer la reconnaissance tout en améliorant la lisibilité de l'interface.",
+          "On abandonne souvent une habitude parce qu'on ne voit plus le chemin parcouru. R_HabitTracker rend ce chemin visible, jour après jour.",
         ),
       ],
     },
     {
       id: "challenge",
       title: "Le défi",
-      lead: "Une image unifiée, sans perdre les usages.",
+      lead: "Motiver sans devenir une corvée.",
       blocks: [
         p(
-          "Il fallait unifier des produits hétérogènes sans casser les habitudes installées. Le système devait être assez souple pour s'adapter à chaque contexte.",
+          "Une application que l'on ouvre tous les jours doit se faire oublier. Créer une habitude et la valider devaient prendre le moins de temps possible.",
         ),
         ul([
-          "Créer un langage visuel partagé entre les produits.",
-          "Améliorer la lisibilité et l'accessibilité de l'interface.",
-          "Rendre le système facile à maintenir dans le temps.",
+          "Choisir tous les jours ou seulement certains jours de la semaine.",
+          "Suivre un objectif chiffré, comme un nombre de verres d'eau ou de pages.",
+          "Recevoir un rappel, seulement si on le demande.",
         ]),
       ],
     },
     {
       id: "approach",
       title: "L'approche",
-      lead: "Alors, comment résoudre ça ?",
+      lead: "Voir, cocher, progresser.",
       blocks: [
         p(
-          "Nous avons posé des fondations communes, puis décliné le système produit par produit. Cette méthode garantit la cohérence tout en respectant la spécificité de chaque usage.",
+          "L'écran d'accueil montre les habitudes du jour. Un geste suffit pour les valider. Le reste, statistiques et historique, se consulte quand on en a envie.",
         ),
       ],
     },
     {
       id: "ux",
-      title: "UX",
-      lead: "Avant de penser pixels, pensons parcours.",
+      title: "Le parcours",
+      lead: "Un seul formulaire, sans étape inutile.",
       blocks: [
         media([
-          { src: IMG.workshop, alt: "Cartographie des parcours" },
-          { src: IMG.design, alt: "Maquettes" },
+          image("habittracker", "habit-3", "Écran d'accueil de R_HabitTracker avant la première habitude"),
+          image("habittracker", "habit-2", "Création d'une habitude dans R_HabitTracker"),
+          image("habittracker", "habit-1", "Détail d'une habitude avec sa série et son historique"),
         ]),
         p(
-          "Les parcours clés ont été simplifiés pour réduire le nombre d'étapes et rendre les actions principales immédiatement visibles.",
-        ),
-      ],
-    },
-    {
-      id: "ui",
-      title: "Design d'interface",
-      lead: "Une fois la route claire, place à l'interface.",
-      blocks: [
-        media([
-          { src: IMG.design, alt: "Interface principale" },
-          { src: IMG.branding, alt: "Système de couleurs" },
-          { src: IMG.dashboard, alt: "Écran de données" },
-        ]),
-        p(
-          "Une interface claire, apaisée et cohérente, qui met l'utilisateur et le contenu au centre.",
+          "Le nom, la catégorie et la fréquence tiennent sur un écran. La page de détail affiche ensuite la série en cours, le record et l'historique sur un calendrier.",
         ),
       ],
     },
     {
       id: "decisions",
       title: "Décisions importantes",
-      lead: "Quelques décisions qui ont changé l'expérience.",
+      lead: "Trois choix pour tenir dans la durée.",
       blocks: [
         ul([
-          "**Un système avant tout.** Des règles partagées plutôt que des écrans isolés.",
-          "**La lisibilité d'abord.** Contraste et hiérarchie au service du contenu.",
-          "**Souplesse maîtrisée.** Le système s'adapte sans se diluer.",
-          "**Maintenance pensée.** Des tokens pour faire évoluer la marque facilement.",
+          "**Montrer plutôt que compter.** Un calendrier coloré se lit plus vite qu'un tableau de chiffres.",
+          "**Fêter les petites victoires.** Une animation accompagne les habitudes accomplies.",
+          "**Tout garder sur le téléphone.** L'application fonctionne sans connexion et sans compte.",
         ]),
       ],
     },
     {
       id: "development",
       title: "Développement",
-      lead: "Le design était prêt, il fallait le faire vivre.",
+      lead: "Rapide, même sans réseau.",
       blocks: [
-        media([
-          { src: IMG.code, alt: "Intégration des tokens" },
-          { src: IMG.design, alt: "Composants partagés" },
-        ]),
         p(
-          "Le système a été implémenté sous forme de tokens et de composants, directement utilisables par les équipes produit.",
+          "L'application est développée avec Flutter, avec une base de données locale. Sur Android, un widget affiche les habitudes du jour directement sur l'écran d'accueil du téléphone. Les thèmes clair et sombre sont inclus.",
+        ),
+        p(
+          "Le code est public : [github.com/Rahim10020/HabitTracker-Mkoko-](https://github.com/Rahim10020/HabitTracker-Mkoko-).",
         ),
       ],
     },
     {
       id: "result",
       title: "Le résultat",
-      lead: "Et au final, voilà le résultat.",
-      blocks: [
-        quote(
-          "Un système cohérent qui a nettement amélioré notre image et notre engagement.",
-          "Sam Poe, Design Director chez Opera",
-        ),
-        p(
-          "Une image unifiée et un engagement en hausse, portés par un système clair et durable.",
-        ),
-      ],
-    },
-  ],
-};
-
-const chrome: ProjectDetail = {
-  id: "chrome",
-  heroImage: IMG.analytics,
-  about:
-    "Chrome nous a sollicités pour clarifier son identité digitale et mieux guider les utilisateurs à travers ses différents points de contact.",
-  meta: {
-    exitLabel: "Reconnaissance",
-    exitValue: "+35%",
-    exitNote: "Étude post-lancement",
-    metricLabel: "Engagement",
-    metricValue: "+28%",
-    metricNote: "Sur la marque",
-    services: ["Identité de marque", "Design / maquette"],
-    techStack: "Figma, Design tokens",
-    industry: "Technologie",
-    website: "chrome.com",
-  },
-  sections: [
-    {
-      id: "context",
-      title: "Le contexte",
-      lead: "Tout part d'une navigation à clarifier.",
+      lead: "Une application qui fait une chose, et la fait bien.",
       blocks: [
         p(
-          "L'écosystème Chrome s'était densifié, rendant l'orientation parfois difficile pour l'utilisateur. Le projet visait à clarifier l'identité digitale et à guider plus efficacement.",
-        ),
-      ],
-    },
-    {
-      id: "challenge",
-      title: "Le défi",
-      lead: "Guider sans surcharger.",
-      blocks: [
-        p(
-          "Le défi était d'apporter de la clarté à un ensemble déjà riche, sans ajouter de complexité. Chaque écran devait répondre à une question simple : où suis-je, et que puis-je faire ?",
-        ),
-        ul([
-          "Clarifier la hiérarchie et la navigation.",
-          "Rendre l'identité cohérente entre les surfaces.",
-          "Réduire la charge cognitive sur les parcours clés.",
-        ]),
-      ],
-    },
-    {
-      id: "approach",
-      title: "L'approche",
-      lead: "Alors, comment résoudre ça ?",
-      blocks: [
-        p(
-          "Nous sommes partis de la structure d'information avant de toucher au style. Une fois la navigation clarifiée, l'identité a été alignée pour en renforcer la lecture.",
-        ),
-      ],
-    },
-    {
-      id: "ux",
-      title: "UX",
-      lead: "Avant de penser pixels, pensons parcours.",
-      blocks: [
-        media([
-          { src: IMG.workshop, alt: "Arborescence" },
-          { src: IMG.analytics, alt: "Parcours utilisateur" },
-        ]),
-        p(
-          "Les parcours ont été réorganisés autour de points d'entrée clairs, avec des repères cohérents à chaque étape.",
-        ),
-      ],
-    },
-    {
-      id: "ui",
-      title: "Design d'interface",
-      lead: "Une fois la route claire, place à l'interface.",
-      blocks: [
-        media([
-          { src: IMG.analytics, alt: "Écran d'accueil" },
-          { src: IMG.design, alt: "Composants" },
-          { src: IMG.dashboard, alt: "Écran de détail" },
-        ]),
-        p(
-          "Une interface épurée, guidée par une hiérarchie nette et une identité discrète mais reconnaissable.",
-        ),
-      ],
-    },
-    {
-      id: "decisions",
-      title: "Décisions importantes",
-      lead: "Quelques décisions qui ont changé l'expérience.",
-      blocks: [
-        ul([
-          "**La structure d'abord.** Clarifier la navigation avant l'esthétique.",
-          "**Des repères constants.** Un même emplacement pour les mêmes actions.",
-          "**Moins, mais mieux.** Retirer ce qui n'aide pas à décider.",
-          "**Une identité discrète.** Elle guide sans prendre le dessus.",
-        ]),
-      ],
-    },
-    {
-      id: "development",
-      title: "Développement",
-      lead: "Le design était prêt, il fallait le faire vivre.",
-      blocks: [
-        media([
-          { src: IMG.code, alt: "Développement front-end" },
-          { src: IMG.analytics, alt: "Produit en production" },
-        ]),
-        p(
-          "L'implémentation s'est appuyée sur un système de composants partagés, garantissant la cohérence et accélérant les évolutions.",
-        ),
-      ],
-    },
-    {
-      id: "result",
-      title: "Le résultat",
-      lead: "Et au final, voilà le résultat.",
-      blocks: [
-        quote(
-          "Une identité plus claire qui aide réellement nos utilisateurs à s'orienter.",
-          "Chris Nwosu, Product Lead chez Chrome",
-        ),
-        p(
-          "Une navigation clarifiée et une identité digitale cohérente, qui améliorent l'expérience sur tous les points de contact.",
-        ),
-      ],
-    },
-  ],
-};
-
-const brave: ProjectDetail = {
-  id: "brave",
-  heroImage: IMG.workshop,
-  about:
-    "Brave nous a confié la refonte de son expérience web afin de présenter son offre de façon plus simple et plus convaincante.",
-  meta: {
-    exitLabel: "Reconnaissance",
-    exitValue: "+35%",
-    exitNote: "Étude post-lancement",
-    metricLabel: "Engagement",
-    metricValue: "+28%",
-    metricNote: "Sur la marque",
-    services: ["Création de sites web", "Application e-commerce"],
-    techStack: "React, Tailwind CSS, Node.js, Stripe",
-    industry: "Technologie / E-commerce",
-    website: "brave.com",
-  },
-  sections: [
-    {
-      id: "context",
-      title: "Le contexte",
-      lead: "Tout part d'une offre à mieux présenter.",
-      blocks: [
-        p(
-          "L'offre de Brave s'était enrichie, mais le site ne la reflétait plus clairement. L'objectif était de simplifier le parcours web et de mieux présenter la valeur du produit.",
-        ),
-      ],
-    },
-    {
-      id: "challenge",
-      title: "Le défi",
-      lead: "Présenter vite, convaincre mieux.",
-      blocks: [
-        p(
-          "Le défi était de rendre l'offre compréhensible en quelques secondes, tout en guidant efficacement vers l'achat. Il fallait réduire les frictions sur l'ensemble du tunnel.",
-        ),
-        ul([
-          "Clarifier le message dès les premiers écrans.",
-          "Simplifier le parcours d'achat.",
-          "Rendre l'expérience cohérente sur mobile et desktop.",
-        ]),
-      ],
-    },
-    {
-      id: "approach",
-      title: "L'approche",
-      lead: "Alors, comment résoudre ça ?",
-      blocks: [
-        p(
-          "Nous avons retravaillé le contenu et le parcours ensemble, en alignant le message sur les moments de décision de l'utilisateur.",
-        ),
-      ],
-    },
-    {
-      id: "ux",
-      title: "UX",
-      lead: "Avant de penser pixels, pensons parcours.",
-      blocks: [
-        media([
-          { src: IMG.workshop, alt: "Parcours d'achat" },
-          { src: IMG.analytics, alt: "Analyse des conversions" },
-        ]),
-        p(
-          "Le tunnel a été raccourci et clarifié, avec une réduction nette des étapes inutiles.",
-        ),
-      ],
-    },
-    {
-      id: "ui",
-      title: "Design d'interface",
-      lead: "Une fois la route claire, place à l'interface.",
-      blocks: [
-        media([
-          { src: IMG.workshop, alt: "Page d'accueil" },
-          { src: IMG.design, alt: "Fiche produit" },
-          { src: IMG.analytics, alt: "Panier et paiement" },
-        ]),
-        p(
-          "Une interface directe et efficace, qui met le produit et la valeur en avant sans distraction.",
-        ),
-      ],
-    },
-    {
-      id: "decisions",
-      title: "Décisions importantes",
-      lead: "Quelques décisions qui ont changé l'expérience.",
-      blocks: [
-        ul([
-          "**Le message avant le design.** La clarté du contenu prime sur l'esthétique.",
-          "**Un tunnel court.** Moins d'étapes, moins d'abandon.",
-          "**Cohérence multi-support.** Une seule expérience du mobile au desktop.",
-          "**La preuve plutôt que la promesse.** Des éléments concrets pour rassurer.",
-        ]),
-      ],
-    },
-    {
-      id: "development",
-      title: "Développement",
-      lead: "Le design était prêt, il fallait le faire vivre.",
-      blocks: [
-        media([
-          { src: IMG.code, alt: "Intégration" },
-          { src: IMG.workshop, alt: "Site en production" },
-        ]),
-        p(
-          "Le site a été développé en React avec Tailwind CSS, avec une intégration e-commerce via Stripe et une attention forte portée à la performance.",
-        ),
-      ],
-    },
-    {
-      id: "result",
-      title: "Le résultat",
-      lead: "Et au final, voilà le résultat.",
-      blocks: [
-        quote(
-          "Une expérience plus simple qui présente enfin clairement notre offre.",
-          "Dana Lee, Growth Lead chez Brave",
-        ),
-        p(
-          "Un site plus clair et un tunnel d'achat simplifié, qui améliorent directement la conversion.",
+          "R_HabitTracker aide à tenir une habitude et à voir ses progrès. L'application n'est pas encore publiée sur les stores : nous pouvons vous la montrer sur un téléphone.",
         ),
       ],
     },
@@ -824,12 +508,10 @@ const brave: ProjectDetail = {
 };
 
 export const projectDetailsData: Record<string, ProjectDetail> = {
-  upstream,
-  rizzle,
-  firefox,
-  opera,
-  chrome,
-  brave,
+  focusly,
+  pixelpulse,
+  murmur,
+  "habit-tracker": habitTracker,
 };
 
 export function findProjectDetailById(
