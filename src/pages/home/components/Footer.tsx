@@ -2,29 +2,41 @@ import { ROUTES } from "../../../routes";
 import { Button } from "../../../shared/components/ui/Button";
 import Container from "../../../shared/components/ui/Container";
 import Section from "../../../shared/components/ui/Section";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_HREF,
+  CONTACT_PHONE_LABEL,
+  getWhatsAppHref,
+} from "../../../shared/data/contact";
 
 export default function Footer() {
   return (
     <Section id="site-footer" noScrollMargin>
       <Container>
         <div className="flex flex-col gap-p12">
-          {/* Newsletter */}
+          {/* WhatsApp */}
           <div
-            id="newsletter"
-            className="flex flex-col md:flex-row scroll-mt-24 items-start md:items-center justify-between gap-p8 rounded-r2 bg-black-5 p-p8 md:scroll-mt-28"
+            className="flex flex-col md:flex-row items-start md:items-center justify-between gap-p8 rounded-r2 bg-black-5 p-p8"
           >
             <div className="flex flex-col">
               <h4 className="text-2xl font-semibold text-black-80 mb-p4">
-                Recevez nos conseils digitaux
+                Parlons de votre projet
               </h4>
               <p className="text-lg lg:text-xl max-w-lg text-black-60 font-normal">
-                Idées, bonnes pratiques et retours d&apos;expérience de
-                l&apos;équipe Twocoderz.
+                Une question, une idée de site ou d&apos;application ?
+                Écrivez-nous directement sur WhatsApp.
               </p>
             </div>
-            <a href={ROUTES.SUBSCRIBE} className="shrink-0">
+            <a
+              href={getWhatsAppHref(
+                "Bonjour, je vous écris depuis le site de Twocoderz.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0"
+            >
               <Button variant="secondary" size="sm">
-                Newsletter
+                WhatsApp
               </Button>
             </a>
           </div>
@@ -152,10 +164,10 @@ export default function Footer() {
               <ul className="flex flex-col gap-p3">
                 <li>
                   <a
-                    href="tel:+22891796115"
+                    href={CONTACT_PHONE_HREF}
                     className="text-lg lg:text-sm text-black-80 hover:text-black transition-all duration-500"
                   >
-                    +228 91 79 61 15
+                    {CONTACT_PHONE_LABEL}
                   </a>
                 </li>
                 <li>
@@ -184,10 +196,10 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:rahim100codeur@gmail.com"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="text-xs text-black-60 hover:text-black transition-all duration-500 sm:border-l sm:pl-p6 border-black-10"
                   >
-                    rahim100codeur@gmail.com
+                    {CONTACT_EMAIL}
                   </a>
                 </li>
                 <li>

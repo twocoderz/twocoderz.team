@@ -6,7 +6,6 @@ export const ROUTES = {
   SERVICES: "/services",
   ABOUT: "/about",
   PROCESS: "/process",
-  SUBSCRIBE: "/subscribe",
   CONTACT: "/contact",
   FAQS: "/faqs",
 } as const;
