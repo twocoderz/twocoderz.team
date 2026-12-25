@@ -30,10 +30,10 @@ export default function ProjectsShowcase() {
                 <img
                   src={logo.src}
                   alt={logo.isWordmark ? logo.name : ""}
-                  className="h-8 lg:h-10 rounded-r1 group-hover:scale-105 transition-all duration-500 w-auto"
+                  className="h-7 lg:h-10 rounded-r1 group-hover:scale-105 transition-all duration-500 w-auto"
                 />
                 {!logo.isWordmark && (
-                  <span className="text-lg lg:text-xl font-medium text-black-80">
+                  <span className="text-base lg:text-xl font-medium text-black-80">
                     {logo.name}
                   </span>
                 )}
