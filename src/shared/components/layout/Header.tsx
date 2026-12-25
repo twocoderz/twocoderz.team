@@ -115,7 +115,6 @@ export default function Header() {
     { href: ROUTES.SERVICES, label: "Services" },
     { href: ROUTES.ABOUT, label: "À propos" },
     { href: ROUTES.PROCESS, label: "Processus" },
-    { href: ROUTES.SUBSCRIBE, label: "Newsletter" },
     { href: ROUTES.CONTACT, label: "Contact" },
   ];
 

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView } from "framer-motion";
+import { portfolioData } from "../../../shared/data/portfolio";
+import { teamData } from "./team";
 
 const statsEase = [0.22, 1, 0.36, 1] as const;
 
@@ -73,8 +75,8 @@ export default function AboutStats() {
           visible: { opacity: 1, y: 0 },
         }}
       >
-        <h4 className="text-xl font-bold text-black-80">Experts équipe</h4>
-        <AnimatedStatNumber target={11} start={0} />
+        <h4 className="text-xl font-bold text-black-80">Co-fondateurs</h4>
+        <AnimatedStatNumber target={teamData.length} start={0} />
       </motion.div>
       <motion.div
         className="flex flex-col items-center lg:items-start gap-p4 border-b border-black-10 pb-p8"
@@ -95,8 +97,12 @@ export default function AboutStats() {
           visible: { opacity: 1, y: 0 },
         }}
       >
-        <h4 className="text-xl font-bold text-black-80">Projets réalisés</h4>
-        <AnimatedStatNumber target={26} start={0} suffix="+" delay={0.1} />
+        <h4 className="text-xl font-bold text-black-80">Projets présentés</h4>
+        <AnimatedStatNumber
+          target={portfolioData.length}
+          start={0}
+          delay={0.1}
+        />
       </motion.div>
     </motion.div>
   );

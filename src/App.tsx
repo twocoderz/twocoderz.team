@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import HomePage from "./pages/home/HomePage";
 import WorkPage from "./pages/work/WorkPage";
@@ -7,7 +7,6 @@ import AboutPage from "./pages/about/AboutPage";
 import ServicesPage from "./pages/services/ServicesPage";
 import ContactPage from "./pages/contact/ContactPage";
 import ProcessPage from "./pages/process/ProcessPage";
-import SubscribePage from "./pages/subscribe/SubscribePage";
 import { ROUTES } from "./routes";
 import FaqsPage from "./pages/faqs/FaqsPage";
 
@@ -21,7 +20,11 @@ function App() {
         <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
         <Route path={ROUTES.ABOUT} element={<AboutPage />} />
         <Route path={ROUTES.PROCESS} element={<ProcessPage />} />
-        <Route path={ROUTES.SUBSCRIBE} element={<SubscribePage />} />
+        {/* L'ancienne page newsletter renvoie vers le contact. */}
+        <Route
+          path="/subscribe"
+          element={<Navigate to={ROUTES.CONTACT} replace />}
+        />
         <Route path={ROUTES.CONTACT} element={<ContactPage />} />
         <Route path={ROUTES.FAQS} element={<FaqsPage />} />
       </Routes>
