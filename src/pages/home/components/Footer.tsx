@@ -7,6 +7,8 @@ import {
   CONTACT_PHONE_HREF,
   CONTACT_PHONE_LABEL,
   getWhatsAppHref,
+  INSTAGRAM_URL,
+  LINKEDIN_URL,
 } from "../../../shared/data/contact";
 
 export default function Footer() {
@@ -50,34 +52,22 @@ export default function Footer() {
               <ul className="flex flex-col gap-p3">
                 <li>
                   <a
-                    href="#"
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-lg lg:text-sm text-black-80 hover:text-black transition-all duration-500"
                   >
-                    Linked in
+                    LinkedIn de Rahim
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-lg lg:text-sm text-black-80 hover:text-black transition-all duration-500"
                   >
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-lg lg:text-sm text-black-80 hover:text-black transition-all duration-500"
-                  >
-                    Twitter
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-lg lg:text-sm text-black-80 hover:text-black transition-all duration-500"
-                  >
-                    Facebook
+                    Instagram de Rahim
                   </a>
                 </li>
               </ul>
@@ -187,12 +177,9 @@ export default function Footer() {
             <div className="flex flex-col md:flex-row items-center justify-center py-p8 gap-p4 md:gap-0">
               <ul className="flex flex-wrap items-center justify-center gap-x-p6 gap-y-p2">
                 <li>
-                  <a
-                    href="#"
-                    className="text-xs text-black-60 hover:text-black transition-all duration-500"
-                  >
+                  <span className="text-xs text-black-60">
                     &copy;2026 Twocoderz. Tous droits réservés
-                  </a>
+                  </span>
                 </li>
                 <li>
                   <a
@@ -200,38 +187,6 @@ export default function Footer() {
                     className="text-xs text-black-60 hover:text-black transition-all duration-500 sm:border-l sm:pl-p6 border-black-10"
                   >
                     {CONTACT_EMAIL}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs text-black-60 hover:text-black transition-all duration-500 sm:border-l sm:pl-p6 border-black-10"
-                  >
-                    Plan du site
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs text-black-60 hover:text-black transition-all duration-500 sm:border-l sm:pl-p6 border-black-10"
-                  >
-                    Politique de confidentialité
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs text-black-60 hover:text-black transition-all duration-500 sm:border-l sm:pl-p6 border-black-10"
-                  >
-                    Conditions d’utilisation
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs text-black-60 hover:text-black transition-all duration-500 sm:border-l sm:pl-p6 border-black-10"
-                  >
-                    Politique des cookies
                   </a>
                 </li>
               </ul>
