@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import Layout from "../../shared/components/layout/Layout";
-import Clients from "./components/Clients";
+import ProjectsShowcase from "./components/ProjectsShowcase";
 import Hero from "./components/Hero";
 
 const Services = lazy(() => import("./components/Services"));
@@ -22,7 +22,7 @@ export default function HomePage() {
     <>
       <Layout>
         <Hero />
-        <Clients />
+        <ProjectsShowcase />
         <Suspense fallback={<BelowFoldFallback />}>
           <Services />
           <Testimonials />

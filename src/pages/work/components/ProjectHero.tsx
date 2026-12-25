@@ -23,7 +23,7 @@ export default function ProjectHero({
       <img
         src={image}
         alt={title}
-        className="w-full h-80 lg:h-150 rounded-lg object-cover"
+        className="w-full h-auto lg:h-150 rounded-lg object-cover"
       />
     </div>
   );

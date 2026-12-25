@@ -10,10 +10,10 @@ const sectionEase = [0.22, 1, 0.36, 1] as const;
 export default function AboutCapabilities() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [testimonialAnimationSeed, setTestimonialAnimationSeed] = useState(0);
-  const syncedItemCount = Math.min(
-    capabilitiesItems.length,
-    testimonialsDataforAbout.length,
-  );
+  const hasTestimonials = testimonialsDataforAbout.length > 0;
+  const syncedItemCount = hasTestimonials
+    ? Math.min(capabilitiesItems.length, testimonialsDataforAbout.length)
+    : capabilitiesItems.length;
   const syncedCapabilitiesItems = capabilitiesItems.slice(0, syncedItemCount);
 
   const handleAccordionOpenChange = (id: string) => {
@@ -58,9 +58,15 @@ export default function AboutCapabilities() {
       >
         Capacités
       </motion.h2>
-      <div className="grid grid-cols-1 md:grid-cols-2">
+      <div
+        className={
+          hasTestimonials
+            ? "grid grid-cols-1 md:grid-cols-2"
+            : "w-full"
+        }
+      >
         <motion.div
-          className="pr-p8"
+          className={hasTestimonials ? "pr-p8" : undefined}
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
@@ -75,22 +81,24 @@ export default function AboutCapabilities() {
             preventCloseOnSameClick={true}
           />
         </motion.div>
-        <motion.div
-          className="pl-p8 pt-p20"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: sectionEase }}
-        >
-          <TestimonialCarouselCard
-            testimonial={current}
-            currentIndex={currentIndex}
-            total={syncedItemCount}
-            onPrev={handlePrev}
-            onNext={handleNext}
-            animationSeed={testimonialAnimationSeed}
-          />
-        </motion.div>
+        {hasTestimonials && (
+          <motion.div
+            className="pl-p8 pt-p20"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: sectionEase }}
+          >
+            <TestimonialCarouselCard
+              testimonial={current}
+              currentIndex={currentIndex}
+              total={syncedItemCount}
+              onPrev={handlePrev}
+              onNext={handleNext}
+              animationSeed={testimonialAnimationSeed}
+            />
+          </motion.div>
+        )}
       </div>
     </motion.div>
   );

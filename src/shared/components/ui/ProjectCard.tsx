@@ -54,7 +54,7 @@ export function ProjectCard({
     >
       <div
         className={`relative w-full rounded-sm overflow-hidden mb-6 transition-all duration-300 ${
-          isServicesVariant ? "h-50 md:h-50" : project.tall ? "h-130" : "h-80"
+          isServicesVariant ? "h-50 md:h-50" : project.tall ? "h-130" : "aspect-2/1"
         }`}
       >
         {project.slides.map((src, index) => (
